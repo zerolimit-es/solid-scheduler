@@ -14,7 +14,7 @@
   "dependencies": {
     "@simplewebauthn/browser": "^14.0.0",
     "@zerolimit/packages": "git+https://github.com/zerolimit-es/solid-scheduling-tools.git#0fe987ff0cce8d3436a8e14ffbf4e6839424d48e",
-    "lucide-react": "^1.77.0",
+    "lucide-react": "^1.82.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },
@@ -26,19 +26,19 @@
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.13",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.1",
-    "@vitest/coverage-v8": "^5.1.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "autoprefixer": "^10.7.0",
     "eslint": "^10.15.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.14.0",
     "jsdom": "^31.0.1",
-    "postcss": "^8.5.32",
+    "postcss": "^8.5.34",
     "tailwindcss": "^4.2.2",
-    "vite": "^8.3.4",
+    "vite": "^8.4.0",
     "vitest": "^5.1.0"
   }
 }
