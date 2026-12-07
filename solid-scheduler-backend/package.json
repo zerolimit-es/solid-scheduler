@@ -34,17 +34,17 @@
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.5",
     "helmet": "^8.3.0",
-    "ioredis": "^6.1.0",
+    "ioredis": "^6.1.1",
     "lusca": "^1.7.0",
-    "nodemailer": "^10.6.1",
+    "nodemailer": "^10.6.3",
     "uuid": "^14.0.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "eslint": "^10.15.0",
-    "globals": "^17.14.0",
-    "prettier": "^3.9.8"
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2"
   },
   "engines": {
     "node": ">=22.0.0"
