@@ -33,7 +33,7 @@
     "dotenv": "^18.0.7",
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.6",
-    "helmet": "^8.3.0",
+    "helmet": "^9.0.0",
     "ioredis": "^6.1.1",
     "lusca": "^1.7.0",
     "nodemailer": "^10.6.6",
