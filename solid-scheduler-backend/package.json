@@ -25,7 +25,7 @@
   "dependencies": {
     "@inrupt/solid-client": "^4.0.0",
     "@inrupt/solid-client-authn-node": "^5.0.3",
-    "@simplewebauthn/server": "^14.2.0",
+    "@simplewebauthn/server": "^14.2.1",
     "@zerolimit/packages": "git+https://github.com/zerolimit-es/solid-scheduling-tools.git#0fe987ff0cce8d3436a8e14ffbf4e6839424d48e",
     "better-sqlite3-multiple-ciphers": "^13.2.0",
     "cookie-session": "^2.1.1",
@@ -34,17 +34,17 @@
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.6",
     "helmet": "^9.0.0",
-    "ioredis": "^6.1.1",
+    "ioredis": "^6.2.0",
     "lusca": "^1.7.0",
-    "nodemailer": "^10.6.6",
+    "nodemailer": "^10.6.7",
     "uuid": "^14.0.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "globals": "^17.15.0",
-    "prettier": "^3.10.2"
+    "prettier": "^3.10.3"
   },
   "engines": {
     "node": ">=22.0.0"
