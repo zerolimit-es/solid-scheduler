@@ -29,6 +29,13 @@ function displayTimeZone(booking, options = {}) {
 let transporter = null;
 
 /**
+ * The sender as an address object: nodemailer quotes the display name
+ * itself, so a name holding quotes or angle brackets cannot change the
+ * address (nodemailer 11 refuses a From header it cannot read as one address).
+ */
+const sender = () => ({ name: config.email.fromName, address: config.email.from });
+
+/**
  * Initialize the email transporter
  * @returns {Object} Nodemailer transporter
  */
@@ -103,7 +110,7 @@ export async function sendBookingConfirmation(booking, options = {}) {
   
   // Email to attendee
   const attendeeEmail = {
-    from: `"${config.email.fromName}" <${config.email.from}>`,
+    from: sender(),
     to: booking.attendee.email,
     subject: singleLine(`Confirmed: ${booking.title} with ${booking.organizer.name}`),
     text: `
@@ -193,7 +200,7 @@ Scheduled with SolidScheduler - Privacy-first scheduling
   
   // Email to organizer
   const organizerEmail = {
-    from: `"${config.email.fromName}" <${config.email.from}>`,
+    from: sender(),
     to: booking.organizer.email,
     subject: singleLine(`New Booking: ${booking.title} with ${booking.attendee.name}`),
     text: `
@@ -334,7 +341,7 @@ export async function sendCancellationNotice(booking, options = {}) {
   const cancelledBy = options.cancelledBy || 'the organizer';
   
   const emailContent = {
-    from: `"${config.email.fromName}" <${config.email.from}>`,
+    from: sender(),
     subject: singleLine(`Cancelled: ${booking.title}`),
     text: `
 Meeting Cancelled
@@ -463,7 +470,7 @@ export async function sendReminder(booking, recipientType = 'attendee') {
   };
   
   const email = {
-    from: `"${config.email.fromName}" <${config.email.from}>`,
+    from: sender(),
     to: recipient.email,
     subject: singleLine(`Reminder: ${booking.title} - ${formatDateTime(booking.start)}`),
     text: `

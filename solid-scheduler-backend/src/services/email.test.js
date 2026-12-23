@@ -15,7 +15,9 @@ process.env.DB_PATH = path.join(tmpDir, 'test.db');
 delete process.env.DB_ENCRYPTION_KEY;
 
 const sent = [];
-let email, cloudEmail;
+let email, cloudEmail, config;
+// The real factory, kept before it is replaced, to build messages the way nodemailer will
+const realCreateTransport = nodemailer.createTransport.bind(nodemailer);
 
 before(async () => {
   // Capture mail instead of sending it
@@ -24,6 +26,7 @@ before(async () => {
     verify: async () => true,
   });
   email = await import('./email.js');
+  ({ default: config } = await import('../config/index.js'));
   cloudEmail = await import('../cloud/services/email.js');
   const { getDb } = await import('../cloud/models/database.js');
   getDb().prepare("INSERT INTO email_verifications (tenant_id, verified_email) VALUES ('t-olga', 'olga@example.com')").run();
@@ -101,5 +104,38 @@ describe('cancellation emails', () => {
     assert.ok(sent.length >= 1);
     assert.match(htmlOf(sent[0]), /10:00 AM/);
     assert.ok(sent[0].icalEvent.content.includes('SUMMARY:Cancelled: Sync\\; plan\\, review'), sent[0].icalEvent.content);
+  });
+});
+
+describe('messages nodemailer can send', () => {
+  // Build each captured message with nodemailer itself (no network): an
+  // address it cannot read fails here with EENVELOPE, as it would on SMTP.
+  const build = (message) =>
+    realCreateTransport({ streamTransport: true, buffer: true }).sendMail(message);
+
+  it('builds every confirmation and cancellation with the right envelope', async () => {
+    await email.sendBookingConfirmation(booking());
+    await email.sendCancellationNotice(booking());
+    assert.ok(sent.length >= 3);
+    for (const message of sent) {
+      const info = await build(message);
+      assert.equal(info.envelope.from, config.email.from);
+      assert.equal(info.envelope.to.length, 1);
+      assert.ok(['eve@example.com', 'olga@example.com'].includes(info.envelope.to[0]), info.envelope.to[0]);
+    }
+  });
+
+  it('keeps a sender name with quotes and angle brackets out of the address', async () => {
+    const original = config.email.fromName;
+    config.email.fromName = 'Acme "Bookings" <evil@attacker.example>';
+    try {
+      await email.sendBookingConfirmation(booking());
+      const info = await build(sent[0]);
+      assert.equal(info.envelope.from, config.email.from);
+      const fromHeader = info.message.toString().replace(/\r\n[ \t]+/g, ' ').split('\r\n').find((line) => line.startsWith('From:'));
+      assert.ok(fromHeader.endsWith(`<${config.email.from}>`), fromHeader);
+    } finally {
+      config.email.fromName = original;
+    }
   });
 });

@@ -26,7 +26,8 @@ const transporter = nodemailer.createTransport({
   tls: { rejectUnauthorized: config.nodeEnv === 'production' },
 });
 
-const FROM = `"${config.email.fromName}" <${config.email.from}>`;
+// Address object, not a hand-quoted string: nodemailer quotes the name itself.
+const FROM = { name: config.email.fromName, address: config.email.from };
 const ORGANIZER_EMAIL = config.organizer.email;
 
 /** Email colours. */
